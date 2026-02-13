@@ -1,0 +1,2 @@
+module eventbridge_stepfunction_lambda_architecture
+go 1.23
