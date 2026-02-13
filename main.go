@@ -9,7 +9,6 @@ import(
 	"os"
 	"path/filepath"
 	"time"
-	"fmt"
 	"encoding/json"
 
 	_"github.com/lib/pq"
@@ -166,7 +165,7 @@ func uploadToS3(file multipart.File, filename string) (string, string, error) {
 
 	key := "kyc-docs/" + time.Now().Format("20060102-150405") + "-" + filepath.Base(filename)
 
-	_, err = client.PutObject(context.TODO(), &s3.PutObjectInput{
+	_, err := client.PutObject(context.TODO(), &s3.PutObjectInput{
 		Bucket: aws.String(bucket),
 		Key: aws.String(key),
 		Body: file,
